@@ -1100,7 +1100,7 @@ const retryPulses = events => events.filter(event => event.type === 'status' && 
 
 async function directorDispatchFixture(t, { nodes = [], submit, autopilot = false, models, runnerOptions } = {}) {
   const f = await fixture(t);
-  const apiKey = 'fixture-director-key-1234';
+  const apiKey = 'fixture-director-key-' + crypto.randomUUID();
   const configStore = new ConfigStore(path.join(f.root, 'config.json'), {});
   await configStore.update({ api_key: apiKey, autopilot_mode: autopilot });
   const initial = await f.canvasStore.save('canvas-a', doc(nodes));

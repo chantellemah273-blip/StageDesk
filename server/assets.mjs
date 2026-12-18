@@ -559,6 +559,23 @@ export class AssetIndex {
     ensure('tool_executions', 'response_json', 'TEXT');
     // Provenance: which product surface produced this file. Without it the
     // library was one global listing and real Work output sat behind fixtures.
+    if (!this.db.prepare("SELECT 1 FROM pragma_table_info('assets') WHERE name='path_key'").get()) {
+      // WorkspaceStore may have created a minimal table before the first upload.
+      this.db.exec('BEGIN IMMEDIATE');
+      try {
+        for (const [column, ddl] of Object.entries({
+          path: 'TEXT', path_key: 'TEXT', bytes: 'INTEGER', mtime: 'REAL',
+          duration_source: 'TEXT', workflow_source: 'TEXT', metadata_error: 'TEXT',
+          missing: 'INTEGER DEFAULT 0', source: 'TEXT', scan_id: 'TEXT'
+        })) ensure('assets', column, ddl);
+        this.db.exec('UPDATE assets SET missing=1 WHERE path IS NULL');
+        this.db.exec('CREATE UNIQUE INDEX IF NOT EXISTS assets_path_key ON assets(path_key)');
+        this.db.exec('COMMIT');
+      } catch (error) {
+        this.db.exec('ROLLBACK');
+        throw error;
+      }
+    }
     ensure('assets', 'source_scope', 'TEXT');
     ensure('assets', 'source_workspace_id', 'TEXT');
     ensure('assets', 'created_by', 'TEXT');

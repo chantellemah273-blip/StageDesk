@@ -1,3 +1,4 @@
+import { acceptsOrigin } from './browser-origin.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,7 +57,6 @@ function parseBody(req) {
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization'
   });
@@ -200,9 +200,9 @@ export function createGateway(options = {}) {
   const handleStage2Error = createStage2ErrorHandler();
 
   const server = http.createServer(async (req, res) => {
+    if (!acceptsOrigin(req.headers)) return sendJson(res, 403, { ok: false, error: 'INVALID_ORIGIN' });
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
-        'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, Authorization'
       });

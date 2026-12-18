@@ -209,7 +209,7 @@ test('REST queues mock speech in order and produces a CPU-muxed MP4 with audio a
   // The test clocks the production scheduler explicitly and never uses a real provider.
   service.wakeScheduler = () => {};
   service.lastComfyJobType = 'generate_video';
-  const router = createStage2Router({ store: {}, events: { publish() {} }, aigcSvc: service, dbFile, inputsDir: fixtures,
+  const router = createStage2Router({ store: {}, events: { publish() {} }, aigcSvc: service, dbFile, assetRoots: [fixtures], inputsDir: fixtures,
     canvasStore: new CanvasStore(path.join(temp, 'canvases')) });
   const server = http.createServer((req, res) => {
     router(req, res, new URL(req.url, 'http://localhost')).catch(error => {

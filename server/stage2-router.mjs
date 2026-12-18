@@ -58,7 +58,6 @@ function parseJsonBody(req) {
 function sendJson(res, statusCode, data) {
   res.writeHead(statusCode, {
     'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization'
   });
@@ -924,7 +923,6 @@ export function createStage2Router({ store, providers, events, aigcSvc, dbFile, 
         'Content-Type': isProxy ? 'video/mp4' : contentTypeFor(file, asset.type),
         'Accept-Ranges': 'bytes',
         'Cache-Control': 'private, max-age=3600',
-        'Access-Control-Allow-Origin': '*'
       };
       if (!isProxy && url.searchParams.get('download') === '1') {
         const name = (url.searchParams.get('filename') || path.basename(file)).split(/[\\/]/).pop()

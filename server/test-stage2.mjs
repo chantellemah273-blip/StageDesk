@@ -242,6 +242,8 @@ test('HTTP contract end-to-end: workspace provider switch and restart persistenc
     });
     await gw.listen();
     const base = `http://127.0.0.1:${gw.server.address().port}`;
+    assert.equal((await fetch(base + '/api/assets')).status, 200);
+    assert.equal((await fetch(base + '/api/assets', {headers: {origin: 'https://example.org'}})).status, 403);
     const req = async (method, p, body) => {
       const res = await fetch(base + p, {
         method,

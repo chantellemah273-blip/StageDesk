@@ -2,11 +2,19 @@
 
 English | [简体中文](README.zh.md) · [Guides](#guides) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-**Local AI Director & Infinite Canvas Workbench — built for 8GB VRAM laptops (e.g. RTX 5060) + seamless iPad/mobile control.**
+![StageDesk infinite canvas showing Rooftop Cinema](docs/media/hero.png)
 
-StageDesk is a self-hosted creation workbench: an infinite canvas, an AI director that plans and operates the canvas, a Three.js 3D blocking stage, and a single-GPU job scheduler that coordinates ComfyUI and local media tools. The desktop layout and the phone/iPad layout share one codebase and one gateway, so a shot planned on a laptop can be reviewed, edited and sent back to the queue from a tablet.
+> Rooftop movie night. Two empty chairs. A late arrival. The lights come on as the camera pushes toward the screen.
 
-StageDesk ships the **workbench shell, the dual-screen interaction system, the infinite canvas, AI director orchestration, the 3D blocking stage and the single-GPU scheduling kernel**. It does **not** bundle model weights, ComfyUI itself, or any third-party or user-supplied LoRA files. You bring your own ComfyUI installation and download every model from its official or otherwise lawful source.
+**Paste the script into the AI Director, turn on Autopilot and press Send.** The director breaks the scene into assets and shots and queues work in dependency order. With a vision model configured, it can check frames and retry a shot. FFmpeg joins completed shots with straight cuts.
+
+Try the camera move on the **3D blocking stage**. Follow a shot back to its references on the **infinite canvas**, rerun one take, or pick up the same board on an iPad or phone.
+
+![20-second demo of script input, a depth pass and mobile review](docs/media/tour.gif)
+
+[Watch in HD · 20s](docs/media/tour.mp4) · [RTX 5060 laptop · 8 GB playbook](docs/8GB-VRAM-PLAYBOOK.md) · [Mobile setup](docs/MOBILE-IPAD-REMOTE.md) · [Quick start](#quick-start)
+
+The demo uses the actual UI, a prepared board, simulated device sizes and pre-rendered footage. It shows no live inference or VRAM benchmark. Autopilot production requires a configured director, ComfyUI, matching nodes and weights, and live generation enabled. Model size and resolution determine what fits in 8 GB.
 
 ## Core advantages
 
@@ -20,7 +28,7 @@ StageDesk ships the **workbench shell, the dual-screen interaction system, the i
 
 ### 2. AI Director & 3D Blocking Stage
 
-- An OpenAI-compatible director seats behind the canvas: send a task, and it reads the canvas, inspects parameters or preview frames, plans actions, and applies them atomically.
+- An OpenAI-compatible director sits behind the canvas: send a task, and it reads the canvas, inspects parameters or preview frames, plans actions, and applies them atomically.
 - Plan validator with revision checks, reference-code resolution, dependency ordering, cascading reruns, project memory and an append-only journal.
 - Vision QA loop: optional automatic captions, image QC with retry/repair, and an Autopilot showrunner mode for multi-shot shorts.
 - A browser Three.js (WebGL2) 3D white-model stage with scenes, actor poses, props, camera presets and trajectories. The server can bake a PNG composition preview plus a COCO-18 OpenPose or grayscale depth control video on CPU, and the `Stage3DCameraEmbedding` ComfyUI node feeds the same camera motion into Wan 2.2 Control-Camera.

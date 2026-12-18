@@ -276,7 +276,7 @@ export async function routeCanvas(req, res, url, store, deleteAssets, sanitize, 
   const send = (status, payload) => {
     res.writeHead(status, {
       'Content-Type': 'application/json', 'Cache-Control': 'no-store',
-      'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, PUT, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     });
     res.end(JSON.stringify(payload));

@@ -1,3 +1,4 @@
+import { acceptsOrigin } from './browser-origin.mjs';
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import WebSocket, { WebSocketServer } from 'ws';
@@ -67,6 +68,7 @@ export class GatewayWebSocketHub {
     this.wss = new WebSocketServer({ noServer: true });
 
     this.server.on('upgrade', (req, socket, head) => {
+      if (!acceptsOrigin(req.headers)) return socket.destroy();
       let pathname;
       try {
         pathname = new URL(req.url, 'http://127.0.0.1').pathname;

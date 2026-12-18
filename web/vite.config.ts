@@ -28,12 +28,12 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: gatewayTarget,
-        changeOrigin: true,
+        changeOrigin: false,
         ws: true,
       },
       '/health': {
         target: gatewayTarget,
-        changeOrigin: true,
+        changeOrigin: false,
       },
     },
     // Agent edits land through a temp dir (.<name>.<pid>.<uuid>.tmpdir); on

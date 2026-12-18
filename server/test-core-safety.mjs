@@ -509,3 +509,13 @@ test('successful running cancel advances the next queued job', async t => {
   await until(() => fake.prompts.length === 1, 'next after running cancel');
   assert.equal(fake.prompts[0].clientId, 'aigc-' + jid('B'));
 });
+
+import { acceptsOrigin } from './browser-origin.mjs';
+test('gateway restricts browser origins for HTTP and WebSocket', () => {
+  const host = '127.0.0.1:3308';
+  assert.equal(acceptsOrigin({host}), true);
+  assert.equal(acceptsOrigin({host, origin: 'http://' + host}), true);
+  for (const origin of ['null', 'https://example.org', 'http://127.0.0.1:3310', '']) {
+    assert.equal(acceptsOrigin({host, origin}), false);
+  }
+});

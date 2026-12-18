@@ -215,6 +215,7 @@ function forwardedHeaders(headers) {
 function upstreamHeaders(req, upstream) {
   const headers = forwardedHeaders(req.headers);
   headers.host = upstream.host;
+  if (headers.origin && allowedOrigin(req)) headers.origin = upstream.origin;
   // Keep the workbench access credential at the gate.
   if (headers.cookie) {
     headers.cookie = headers.cookie.split(';').map(value => value.trim())
