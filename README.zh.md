@@ -46,6 +46,31 @@
 - `config/loras.local.json`（或 `STAGEDESK_LORA_CONFIG`）配合 `npm run lora:inspect`、`npm run lora:install`、`npm run lora:list`、`npm run lora:verify`，校验 `.safetensors` 文件头、计算 SHA-256 指纹、按需复制进 ComfyUI，且绝不修改源码。
 - `config/models.local.json`（或 `STAGEDESK_MODEL_CONFIG`）可为每个模型组覆盖权重文件名。
 
+设置 `COMFYUI_ROOT`，准备一个兼容 Qwen 的 LoRA，先检查再安装。
+
+```sh
+npm run lora:inspect -- ./ink.safetensors --base qwen21
+npm run lora:install -- ./ink.safetensors --base qwen21 --id ink --name Ink
+```
+
+## 8GB 显存默认量化配方与自研节点速览
+
+| 用途 | 默认配方 |
+| --- | --- |
+| 生图与改图 | Qwen Image 2.1 最多用 6 张参考图，搭配 INT8 ConvRot DiT、`qwen3vl_8b_w4a8` 和 BF16 VAE。Krea 2 Turbo 用 FP8 scaled 跑 8 步，Z-Image Turbo 用 NVFP4，FLUX.2 Klein 4B 用 FP8 做蒙版局部重绘。 |
+| `wan22_cinema_i2v` | 高噪用未蒸馏的 `wan2.2_i2v_high_noise_14B_Q5_K_M.gguf`，CFG 3.5 跑 4 步，保留动态与光影。低噪用蒸馏的 `Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4` 配套 r64 LoRA，CFG 1 跑 8 步收细节。共用 `umt5_xxl_int8_convrot` 和 `wan_2.1_vae`。快速模式还会加载高噪 LightX2V 4 步 LoRA。 |
+| 控制、运镜与对口型 | Wan 2.2 Fun Control 用双 `Q4_K_M.gguf`，Fun Camera 和 S2V 用 FP8 scaled。 |
+| 后期 | SeedVR2 3B `Q4_K_M.gguf` 配合 CPU 卸载（`blocks_to_swap: 32`），另有 Nomos 2×、RIFE 4.26 和 MMAudio 44.1 kHz。 |
+
+[7 个自研 ComfyUI 节点](comfy-node/ComfyUI-StageDesk-Tools/)分别处理显存、采样和镜头控制。
+
+- `WanSequentialCFGPatch` 顺序计算正负条件，`WanStageMemoryUnload` 在阶段之间释放显存。
+- `Wan22CinemaSamplerAdvanced` 在 16 步高精档使用显式 sigmas，高噪 6 步后在 `0.893` 交接。
+- `Stage3DCameraEmbedding` 把 3D 相机轨迹送入 Wan。`WanCameraFirstLastToVideo` 与 `Wan22FunControlStartImageToVideo` 为运镜和控制视频加入首尾帧条件。
+- `Wan22MotionImageToVideo` 调节动态幅度。
+
+请自行合法获取权重，通过 `config/models.local.json` 覆盖兼容文件名。8GB 是配置目标，未实测峰值显存或速度。[8GB 手册](docs/8GB-VRAM-PLAYBOOK.zh.md) · [模型配方](docs/MODEL-RECIPES.zh.md) · [自定义 LoRA](docs/CUSTOM-LORA-GUIDE.zh.md)
+
 ## StageDesk × CrewDesk 双子星
 
 StageDesk 是 **AI 制片厂**，[CrewDesk](https://github.com/chantellemah273-blip/CrewDesk) 是配套的 **AI 办公室**。两个项目各自独立开发、独立开源：任选其一都能单独运行，两个仓库互不内置对方。
@@ -113,13 +138,7 @@ npm run dev
 
    打开 `http://127.0.0.1:3308`。网关在同一端口同时提供构建后的 `web/dist` 与 API。
 
-> [!IMPORTANT]
-> `npm start`、`npm run dev` 以及 `.cmd` 启动脚本都**不会**自动读取 `.env`。请在 shell 中手动导出变量，或使用 Node 内置的环境文件参数启动，例如：
->
-> ```sh
-> node --env-file=.env server/server.mjs
-> node --env-file=.env scripts/dev.mjs
-> ```
+> `npm start`、`npm run dev`、`npm run lora:*`、远程代理和两个 `.cmd` 启动器会自动读取项目根目录的 `.env`（如有）。Shell 已设置的值优先，包括空字符串。在 Shell 设置 `STAGEDESK_SKIP_DOTENV=1` 可关闭自动加载。仍兼容显式 `node --env-file=.env`。请勿把密钥放进可能发往浏览器的 `VITE_` 变量。
 >
 > `.env.example` 是列出这些变量的模板（包括 `AIGC_ALLOW_GENERATE`、`FFPROBE_PATH`、`DEEPSEEK_API_KEY`、`QWEN_BASE_URL` 与 `QWEN_MODEL`），所有密钥保持留空。`.env` 已被 Git 忽略，切勿提交真实密钥。
 

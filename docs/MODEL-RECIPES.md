@@ -131,7 +131,7 @@ The canvas director is configured from the canvas director drawer (**模型连�
 | `POST /api/canvas-agent/test` | Sends a tiny test request (“请只回复 OK。”) with a 15-second timeout and 64-token budget. |
 | `POST /api/canvases/<id>/agent/dispatch` | Dispatch a task (Server-Sent Events; see [CrewDesk Integration](CREWDESK-INTEGRATION.md#3-stagedesk-endpoints-behind-that-contract)). |
 
-Settings are persisted in `data/state/canvas-agent-config.json` (API key in plaintext). Environment defaults are read at startup: `DIRECTOR_BASE_URL` (default `https://api.deepseek.com/v1`), `DIRECTOR_MODEL` (default `deepseek-flash`), `DIRECTOR_API_KEY` (fallback when no key is saved in the UI; if the base URL origin equals the default DeepSeek origin, `DEEPSEEK_API_KEY` is also accepted as a fallback). Remember that `npm start` does not load `.env` automatically.
+Settings are persisted in `data/state/canvas-agent-config.json` (API key in plaintext). Environment defaults are read at startup: `DIRECTOR_BASE_URL` (default `https://api.deepseek.com/v1`), `DIRECTOR_MODEL` (default `deepseek-flash`), `DIRECTOR_API_KEY` (fallback when no key is saved in the UI; if the base URL origin equals the default DeepSeek origin, `DEEPSEEK_API_KEY` is also accepted as a fallback). `npm start`, `npm run dev`, `npm run lora:*`, the remote proxy and both `.cmd` launchers automatically read the root `.env` if present. Shell values win, even empty strings. Set `STAGEDESK_SKIP_DOTENV=1` in the shell to skip automatic loading. Explicit `node --env-file=.env` still works.
 
 ### 4.2 Supported director profiles
 
@@ -154,7 +154,7 @@ Both profiles are called with tool schemas (`emit_canvas_plan`, `search_canvas_n
 
 ### 4.4 Local OpenAI-compatible servers (Ollama, llama.cpp, vLLM, LM Studio)
 
-Set `QWEN_BASE_URL` and `QWEN_MODEL` in the environment (or `.env` + `node --env-file=.env`), restart the gateway, then select the `local-qwen` profile in the director connection panel. The `local-qwen` profile sends no API key, so the server must accept unauthenticated local requests.
+Set `QWEN_BASE_URL` and `QWEN_MODEL` in the environment (or the root `.env`), restart the gateway, then select the `local-qwen` profile in the director connection panel. The `local-qwen` profile sends no API key, so the server must accept unauthenticated local requests.
 
 | Server | Typical OpenAI-compatible base URL | Set `QWEN_MODEL` to | Notes |
 | --- | --- | --- | --- |

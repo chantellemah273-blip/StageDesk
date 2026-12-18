@@ -6,6 +6,7 @@
  * (`config/loras.local.json` by default, or `--config <path>` /
  * `STAGEDESK_LORA_CONFIG`). It never edits source code.
  */
+import '../env-loader.mjs';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import fs from 'node:fs/promises';

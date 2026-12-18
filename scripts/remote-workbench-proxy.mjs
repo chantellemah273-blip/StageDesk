@@ -1,3 +1,4 @@
+import '../server/env-loader.mjs';
 import http from 'node:http';
 import net from 'node:net';
 import crypto from 'node:crypto';
@@ -345,7 +346,7 @@ async function serveStatic(req, res, pathname, distDir) {
 
 export function createRemoteProxyServer(options = {}) {
   const config = options.config ?? loadConfig();
-  const distDir = fs.realpathSync(options.distDir ?? process.env.REMOTE_PROXY_DIST_DIR ?? path.join(root, 'web', 'dist'));
+  const distDir = fs.realpathSync(options.distDir ?? (process.env.REMOTE_PROXY_DIST_DIR || path.join(root, 'web', 'dist')));
   const upstream = new URL(options.upstream ?? process.env.REMOTE_PROXY_UPSTREAM ?? `http://127.0.0.1:${GATEWAY_PORT}`);
   if (upstream.protocol !== 'http:' || upstream.hostname !== '127.0.0.1' || upstream.username || upstream.password ||
       upstream.pathname !== '/' || upstream.search || upstream.hash) throw new Error('Remote proxy upstream must be loopback HTTP');

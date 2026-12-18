@@ -1,3 +1,4 @@
+import './env-loader.mjs';
 import { acceptsOrigin } from './browser-origin.mjs';
 import http from 'node:http';
 import fs from 'node:fs';

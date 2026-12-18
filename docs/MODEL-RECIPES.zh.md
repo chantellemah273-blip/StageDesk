@@ -131,7 +131,7 @@ StageDesk 不内置 ComfyUI、模型权重或 LoRA 文件。本指南列出每�
 | `POST /api/canvas-agent/test` | 发送极小测试请求（“请只回复 OK。”），超时 15 秒，最多 64 token。 |
 | `POST /api/canvases/<id>/agent/dispatch` | 派发任务（Server-Sent Events，见 [CrewDesk 联动指南](CREWDESK-INTEGRATION.zh.md#3-该契约背后的-stagedesk-真实端点)）。 |
 
-设置持久化在 `data/state/canvas-agent-config.json`（API Key 以明文保存）。启动时的环境变量默认值：`DIRECTOR_BASE_URL`（默认 `https://api.deepseek.com/v1`）、`DIRECTOR_MODEL`（默认 `deepseek-flash`）、`DIRECTOR_API_KEY`（界面未保存 Key 时回退使用；若 Base URL 源站等于默认 DeepSeek 源站，也会回退使用 `DEEPSEEK_API_KEY`）。再次提醒：`npm start` 不会自动读取 `.env`。
+设置持久化在 `data/state/canvas-agent-config.json`（API Key 以明文保存）。启动时的环境变量默认值：`DIRECTOR_BASE_URL`（默认 `https://api.deepseek.com/v1`）、`DIRECTOR_MODEL`（默认 `deepseek-flash`）、`DIRECTOR_API_KEY`（界面未保存 Key 时回退使用；若 Base URL 源站等于默认 DeepSeek 源站，也会回退使用 `DEEPSEEK_API_KEY`）。`npm start`、`npm run dev`、`npm run lora:*`、远程代理和两个 `.cmd` 启动器会自动读取项目根目录的 `.env`（如有）。Shell 已设置的值优先，包括空字符串。在 Shell 设置 `STAGEDESK_SKIP_DOTENV=1` 可关闭自动加载。仍兼容显式 `node --env-file=.env`。
 
 ### 4.2 已支持的导演档位
 
@@ -154,7 +154,7 @@ StageDesk 不内置 ComfyUI、模型权重或 LoRA 文件。本指南列出每�
 
 ### 4.4 本地 OpenAI 兼容服务（Ollama、llama.cpp、vLLM、LM Studio）
 
-在环境变量（或 `.env` 配合 `node --env-file=.env`）中设置 `QWEN_BASE_URL` 与 `QWEN_MODEL`，重启网关，然后在导演连接面板选择 `local-qwen` 档位。`local-qwen` 不发送 API Key，因此服务端必须接受无鉴权的本地请求。
+在环境变量（或根目录 `.env`）中设置 `QWEN_BASE_URL` 与 `QWEN_MODEL`，重启网关，然后在导演连接面板选择 `local-qwen` 档位。`local-qwen` 不发送 API Key，因此服务端必须接受无鉴权的本地请求。
 
 | 服务 | 常见 OpenAI 兼容 Base URL | `QWEN_MODEL` 填写 | 说明 |
 | --- | --- | --- | --- |

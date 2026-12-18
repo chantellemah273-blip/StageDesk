@@ -46,6 +46,31 @@ The demo uses the actual UI, a prepared board, simulated device sizes and pre-re
 - `config/loras.local.json` (or `STAGEDESK_LORA_CONFIG`) plus `npm run lora:inspect`, `npm run lora:install`, `npm run lora:list` and `npm run lora:verify` validate `.safetensors` headers, compute SHA-256 fingerprints, copy weights into ComfyUI and never touch source code.
 - `config/models.local.json` (or `STAGEDESK_MODEL_CONFIG`) overrides weight file names for every model group.
 
+Set `COMFYUI_ROOT` and supply a compatible Qwen LoRA. Inspect it before installation.
+
+```sh
+npm run lora:inspect -- ./ink.safetensors --base qwen21
+npm run lora:install -- ./ink.safetensors --base qwen21 --id ink --name Ink
+```
+
+## 8 GB VRAM Default Quantization Mix & Custom Nodes
+
+| Task | Default recipe |
+| --- | --- |
+| Images and edits | Qwen Image 2.1 (up to six references) uses an INT8 ConvRot DiT, `qwen3vl_8b_w4a8` and a BF16 VAE. Krea 2 Turbo uses scaled FP8 in eight steps, Z-Image Turbo uses NVFP4 and FLUX.2 Klein 4B uses FP8 for masked edits. |
+| `wan22_cinema_i2v` | For motion and lighting, four undistilled high-noise steps with `wan2.2_i2v_high_noise_14B_Q5_K_M.gguf` at CFG 3.5. For texture, eight low-noise steps with distilled `Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4` and its r64 LoRA at CFG 1. Shared `umt5_xxl_int8_convrot` and `wan_2.1_vae`. Fast mode also loads the high-noise LightX2V 4-step LoRA. |
+| Control, camera and speech | Wan 2.2 Fun Control uses two `Q4_K_M.gguf` weights. Fun Camera and S2V use scaled FP8. |
+| Finishing | SeedVR2 3B `Q4_K_M.gguf` with CPU offload (`blocks_to_swap: 32`), Nomos 2×, RIFE 4.26 and MMAudio 44.1 kHz. |
+
+[Seven custom nodes](comfy-node/ComfyUI-StageDesk-Tools/) support these workflows.
+
+- `WanSequentialCFGPatch` runs positive and negative passes in sequence. `WanStageMemoryUnload` frees memory between stages.
+- `Wan22CinemaSamplerAdvanced` uses explicit sigmas for the 16-step HD schedule, switching at `0.893` after six high-noise steps.
+- `Stage3DCameraEmbedding` feeds the 3D camera path into Wan. `WanCameraFirstLastToVideo` and `Wan22FunControlStartImageToVideo` condition camera and control shots on keyframes.
+- `Wan22MotionImageToVideo` scales motion amplitude.
+
+Bring licensed weights and override compatible filenames in `config/models.local.json`. The 8 GB target is a configuration guide, with no measured VRAM peak or speed claim. [8 GB playbook](docs/8GB-VRAM-PLAYBOOK.md) · [Model recipes](docs/MODEL-RECIPES.md) · [Custom LoRAs](docs/CUSTOM-LORA-GUIDE.md)
+
 ## StageDesk × CrewDesk
 
 StageDesk is the **AI production studio**; [CrewDesk](https://github.com/chantellemah273-blip/CrewDesk) is the companion **AI office**. Each project is developed and open-sourced independently — you can run either one alone, and neither repository bundles the other.
@@ -113,13 +138,7 @@ Open `http://127.0.0.1:3310`. The Vite dev server proxies `/api` and `/health` t
 
    Open `http://127.0.0.1:3308`. The gateway serves the built `web/dist` and the API on one port.
 
-> [!IMPORTANT]
-> StageDesk does not load `.env` automatically in `npm start`, `npm run dev` or the `.cmd` launchers. Either export the variables in your shell or start Node with its built-in env file support, for example:
->
-> ```sh
-> node --env-file=.env server/server.mjs
-> node --env-file=.env scripts/dev.mjs
-> ```
+> `npm start`, `npm run dev`, `npm run lora:*`, the remote proxy and both `.cmd` launchers automatically read the root `.env` if present. Shell values win, even empty strings. Set `STAGEDESK_SKIP_DOTENV=1` in the shell to skip automatic loading. Explicit `node --env-file=.env` still works. Keep secrets out of `VITE_` variables, which can reach the browser.
 >
 > `.env.example` is a template that lists these variables (including `AIGC_ALLOW_GENERATE`, `FFPROBE_PATH`, `DEEPSEEK_API_KEY`, `QWEN_BASE_URL` and `QWEN_MODEL`) with secrets left blank. `.env` is ignored by Git; never commit real keys.
 

@@ -25,7 +25,7 @@ node server/tools/lora-helper.mjs remove <id>
 ```
 
 > [!NOTE]
-> npm requires `--` before script arguments. `npm run lora:*` does not load `.env` automatically; export `COMFYUI_ROOT`, `COMFYUI_URL`, `STAGEDESK_LORA_CONFIG` and `STAGEDESK_URL` in your shell, pass `--comfy-root` / `--config`, or invoke Node directly with `node --env-file=.env server/tools/lora-helper.mjs ...`.
+> Pass script arguments after `--`. `npm start`, `npm run dev`, `npm run lora:*`, the remote proxy and both `.cmd` launchers automatically read the root `.env` if present. Shell values win, even empty strings. Set `STAGEDESK_SKIP_DOTENV=1` in the shell to skip automatic loading. Explicit `node --env-file=.env` still works. You can also pass `--comfy-root` and `--config`.
 
 ### 2.1 Inspect a weight file (no changes)
 

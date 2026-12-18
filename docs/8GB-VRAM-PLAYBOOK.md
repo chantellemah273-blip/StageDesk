@@ -47,7 +47,7 @@ The default file names in `server/models/registry.mjs` and `config/models.exampl
 - **Quantize the biggest tensors first, protect the VAE.** Keep the VAE in FP16/BF16 (`*_vae_bf16`, `ema_vae_fp16`, `wan_2.1_vae`) and decode in tiles.
 - **High-noise and low-noise passes have different jobs.** `wan22_cinema_i2v` deliberately leaves the high-noise pass undistilled (GGUF Q5_K_M, CFG 3.5, negative prompt) to preserve natural motion and lighting, and uses a distilled NVFP4 low-noise pass with a LightX2V LoRA at CFG 1 for texture. Replacing the high-noise pass with a heavily distilled checkpoint tends to make motion stiff.
 - **Pair the text encoder with the model family.** Qwen Image 2.1 uses `clip_stock` (`qwen3vl_8b_w4a8`); Krea 2 uses `clip` (`qwen3vl_4b_fp8_scaled`); Wan uses `umt5_xxl_int8_convrot`; Z-Image uses `qwen3_4b_z_image_bf16`. A mismatched encoder fails to load or produces wrong output.
-- **Keep paired LoRAs consistent.** Wan two-stage routes load `lora_high` and `lora_low` at strength 1.0. Use the high/low pair that belongs to the same checkpoint family (the default LightX2V 4-step pair, or the NVFP4 r64 pair for Lightning).
+- **Match each LoRA to its stage.** Cinema uses an r64 LoRA for the distilled NVFP4 low-noise stage. Only fast mode adds the LightX2V 4-step high-noise LoRA.
 - **One quantization per slot.** The gateway resolves one filename per config field. There is no automatic fallback if a file is missing — the route is marked unavailable until the file exists or you override the field.
 
 ### 2.3 Overriding weight files without touching source
@@ -182,7 +182,7 @@ Video sizes and steps:
 
 ### 4.3 LoRA-based acceleration
 
-- The Wan two-stage weights already include the LightX2V 4-step LoRA pair. In standard (non-fast) hybrid mode, only the low-noise pass loads its LoRA; the high-noise pass stays undistilled with CFG 3.5 for dynamics. Fast mode loads both LoRAs and forces CFG 1.
+- In standard (non-fast) hybrid mode, only the low-noise pass loads its LoRA; the high-noise pass stays undistilled with CFG 3.5 for dynamics. Fast mode loads both LoRAs and forces CFG 1.
 - User-installed LoRAs are currently wired only into Krea 2 Turbo and Qwen Image 2.1 image/edit graphs, and only one LoRA can be active per request. Using a small LoRA on an image model is cheaper than replacing a full checkpoint with a larger base; see the [Custom LoRA Guide](CUSTOM-LORA-GUIDE.md).
 - Avoid stacking extra LoRAs on 8GB video pipelines: besides not being injected into Wan graphs, each extra adapter adds memory pressure.
 

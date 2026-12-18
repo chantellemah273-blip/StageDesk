@@ -47,7 +47,7 @@
 - **先量化最大的张量，保护 VAE。** VAE 保持 FP16 / BF16（`*_vae_bf16`、`ema_vae_fp16`、`wan_2.1_vae`），并启用分块解码。
 - **高噪段与低噪段职责不同。** `wan22_cinema_i2v` 刻意让高噪段保持未蒸馏（GGUF Q5_K_M、CFG 3.5、带负面提示词）以保留自然动态与光影，低噪段使用蒸馏 NVFP4 + LightX2V LoRA、CFG 1 收锐纹理。把高噪段换成重度蒸馏权重，动作容易变僵。
 - **文本编码器要匹配模型族。** Qwen Image 2.1 用 `clip_stock`（`qwen3vl_8b_w4a8`）；Krea 2 用 `clip`（`qwen3vl_4b_fp8_scaled`）；Wan 用 `umt5_xxl_int8_convrot`；Z-Image 用 `qwen3_4b_z_image_bf16`。混用会导致加载失败或输出异常。
-- **成对的 LoRA 必须一致。** Wan 两段流以强度 1.0 加载 `lora_high` 与 `lora_low`；高 / 低噪必须使用同一套权重族（默认的 LightX2V 4 步对，或 Lightning 的 NVFP4 r64 对）。
+- **按阶段匹配 LoRA。** 电影模式的蒸馏 NVFP4 低噪段使用配套 r64 LoRA，仅快速模式额外挂载高噪 LightX2V 4 步 LoRA。
 - **每个槽位只放一种量化。** 网关每个配置字段只解析一个文件名，不会自动回退；文件缺失时该路线会直接标为不可用，直到文件就位或你覆盖字段。
 
 ### 2.3 不改源码，覆盖权重文件名
@@ -182,7 +182,7 @@ SeedVR2 图同样使用分块编解码（视频：`encode_tile_size: 1024`、`de
 
 ### 4.3 借助 LoRA 轻量加速
 
-- Wan 两段权重已经内置 LightX2V 4 步 LoRA 对。标准（非 `fast`）混合模式下只有低噪段加载 LoRA，高噪段保持未蒸馏、CFG 3.5 以保留动态；`fast` 模式两段都加载 LoRA 并强制 CFG 1。
+- 标准（非 `fast`）混合模式下只有低噪段加载 LoRA，高噪段保持未蒸馏、CFG 3.5 以保留动态；`fast` 模式两段都加载 LoRA 并强制 CFG 1。
 - 用户安装的 LoRA 目前只接入 Krea 2 Turbo 与 Qwen Image 2.1 的文生图 / 改图计算图，且每次请求只能启用一个 LoRA。在图片模型上挂小体积 LoRA，比把整个底模换成更大的权重更省显存；详见 [自定义 LoRA 指南](CUSTOM-LORA-GUIDE.zh.md)。
 - 不要在 8GB 视频管线上叠加额外 LoRA：除了当前 Wan 图不会注入用户 LoRA 外，每个额外适配器都会增加显存压力。
 

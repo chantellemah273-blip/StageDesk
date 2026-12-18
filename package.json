@@ -13,7 +13,7 @@
     "start": "node server/server.mjs",
     "build": "npm --prefix web run build",
     "typecheck": "npm --prefix web run typecheck",
-    "test:server": "node --test server/test-architecture-cleanup.mjs server/test-asset-library.mjs server/test-canvas-agent.mjs server/test-canvas-store.mjs server/test-core-safety.mjs server/test-creation-conversations.mjs server/test-feature-truth.mjs server/test-lora-helper.mjs server/test-stage2.mjs server/test-stage3d.mjs server/test-video-chain.mjs scripts/test-remote-workbench-proxy.mjs",
+    "test:server": "node --test server/test-env-loader.mjs server/test-architecture-cleanup.mjs server/test-asset-library.mjs server/test-canvas-agent.mjs server/test-canvas-store.mjs server/test-core-safety.mjs server/test-creation-conversations.mjs server/test-feature-truth.mjs server/test-lora-helper.mjs server/test-stage2.mjs server/test-stage3d.mjs server/test-video-chain.mjs scripts/test-remote-workbench-proxy.mjs",
     "test:web": "npm --prefix web test",
     "test": "npm run test:server && npm run test:web",
     "verify": "npm run typecheck && npm test && npm run build",

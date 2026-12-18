@@ -25,7 +25,7 @@ node server/tools/lora-helper.mjs remove <id>
 ```
 
 > [!NOTE]
-> npm 传参必须在脚本名后加 `--`。`npm run lora:*` 不会自动加载 `.env`；请在 shell 中导出 `COMFYUI_ROOT`、`COMFYUI_URL`、`STAGEDESK_LORA_CONFIG` 与 `STAGEDESK_URL`，或改用 `--comfy-root` / `--config` 参数，或直接用 `node --env-file=.env server/tools/lora-helper.mjs ...` 调用。
+> npm 脚本参数前加 `--`。`npm start`、`npm run dev`、`npm run lora:*`、远程代理和两个 `.cmd` 启动器会自动读取项目根目录的 `.env`（如有）。Shell 已设置的值优先，包括空字符串。在 Shell 设置 `STAGEDESK_SKIP_DOTENV=1` 可关闭自动加载。仍兼容显式 `node --env-file=.env`。也可传入 `--comfy-root` 和 `--config`。
 
 ### 2.1 检查权重文件（不写入任何内容）
 

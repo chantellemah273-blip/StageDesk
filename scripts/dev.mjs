@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 /** Cross-platform dev launcher: runs the gateway and Vite dev server together. */
+import '../server/env-loader.mjs';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
