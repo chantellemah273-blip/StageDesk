@@ -1,0 +1,39 @@
+name: Feature request
+description: Share what you want to do in StageDesk
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe a concrete workflow and where you got stuck. Use fictional data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like?
+      description: What would you click or send, and what should happen next? Mention hardware, VRAM and model route if relevant.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Infinite canvas
+        - AI director
+        - 3D blocking stage
+        - Image or video pipelines
+        - Custom LoRA tooling
+        - Mobile or remote access
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Participation
+      options:
+        - label: I would like to help implement or test this change.

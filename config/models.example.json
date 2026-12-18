@@ -1,0 +1,99 @@
+{
+  "_comment": "StageDesk model weight override example. Copy to config/models.local.json (or point STAGEDESK_MODEL_CONFIG at your file) and change only the file names you want to override. Values must match files visible to ComfyUI. 8GB cards can point to GGUF / FP8 / INT8 / W4A8 quantized weights without editing source code. Keys starting with _ are ignored comments.",
+  "krea2_turbo": {
+    "_comment": "Krea 2 Turbo weights. clip maps to the text encoder.",
+    "unet": "krea2_turbo_fp8_scaled.safetensors",
+    "clip": "qwen3vl_4b_fp8_scaled.safetensors",
+    "vae": "qwen_image_vae.safetensors"
+  },
+  "qwen21_image": {
+    "_comment": "Qwen Image 2.1 T2I + edit. Swap unet/clip_stock to smaller quantized files for 8GB VRAM.",
+    "unet": "qwen_image_2.1_int8_convrot.safetensors",
+    "clip_stock": "qwen3vl_8b_w4a8.safetensors",
+    "vae": "qwen_image_2.1_vae_bf16.safetensors"
+  },
+  "generate_image": {
+    "_comment": "Z-Image Turbo text-to-image weights.",
+    "unet": "z_image_turbo_nvfp4.safetensors",
+    "clip": "qwen3_4b_z_image_bf16.safetensors",
+    "vae": "ae.safetensors"
+  },
+  "edit_image": {
+    "_comment": "FLUX.2 Klein 4B edit weights.",
+    "unet": "flux-2-klein-4b-fp8.safetensors",
+    "clip_stock": "qwen_3_4b.safetensors",
+    "vae": "flux2-vae.safetensors"
+  },
+  "upscale_image": {
+    "dit": "seedvr2_ema_3b-Q4_K_M.gguf",
+    "vae": "ema_vae_fp16.safetensors"
+  },
+  "upscale_video": {
+    "dit": "seedvr2_ema_3b-Q4_K_M.gguf",
+    "vae": "ema_vae_fp16.safetensors"
+  },
+  "upscale_video_fast": {
+    "model": "2xNomosUni_esrgan_multijpg.safetensors"
+  },
+  "vosr2_image": {
+    "bundle": "VOSR2"
+  },
+  "generate_video": {
+    "_comment": "MiniMax H3 standard video weights.",
+    "unet": "minimax_h3_fl2va_pruned_w4a8_mixed.safetensors",
+    "clip_stock": "qwen3vl_4b_int8_convrot.safetensors",
+    "vae": "minimax_h3_video_vae_int8_convrot.safetensors",
+    "projection": "mmh3-4b-ClipProj-v3-mlp.safetensors"
+  },
+  "wan22_cinema": {
+    "_comment": "Wan 2.2 cinema hybrid example: replace with GGUF/FP8/NVFP4 weights you actually downloaded.",
+    "unet_high": "wan2.2_i2v_high_noise_14B_Q5_K_M.gguf",
+    "unet_low": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4.safetensors",
+    "lora_high": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+    "lora_low": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4-r64-lora.safetensors",
+    "clip": "umt5_xxl_int8_convrot.safetensors",
+    "vae": "wan_2.1_vae.safetensors"
+  },
+  "wan22_fun_control": {
+    "unet_high": "Wan2.2-Fun-A14B-Control_HighNoise-Q4_K_M.gguf",
+    "unet_low": "Wan2.2-Fun-A14B-Control_LowNoise-Q4_K_M.gguf",
+    "lora_high": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+    "lora_low": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+    "clip": "umt5_xxl_int8_convrot.safetensors",
+    "vae": "wan_2.1_vae.safetensors"
+  },
+  "wan22_fun_camera": {
+    "unet_high": "wan2.2_fun_camera_high_noise_14B_fp8_scaled.safetensors",
+    "unet_low": "wan2.2_fun_camera_low_noise_14B_fp8_scaled.safetensors",
+    "lora_high": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+    "lora_low": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+    "clip": "umt5_xxl_int8_convrot.safetensors",
+    "vae": "wan_2.1_vae.safetensors"
+  },
+  "wan22_s2v": {
+    "unet": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+    "lora_fast": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+    "audio_encoder": "wav2vec2_large_english_fp16.safetensors",
+    "clip": "umt5_xxl_int8_convrot.safetensors",
+    "vae": "wan_2.1_vae.safetensors"
+  },
+  "wan22_video": {
+    "unet_high": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-high-nvfp4.safetensors",
+    "unet_low": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4.safetensors",
+    "lora_high": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-high-nvfp4-r64-lora.safetensors",
+    "lora_low": "Wan2.2-I2V-A14B-Moe-Distill-Lightx2v-low-nvfp4-r64-lora.safetensors",
+    "clip": "umt5_xxl_int8_convrot.safetensors",
+    "vae": "wan_2.1_vae.safetensors"
+  },
+  "video_audio": {
+    "model": "mmaudio_large_44k_v2_fp16.safetensors",
+    "vae": "mmaudio_vae_44k_fp16.safetensors",
+    "synchformer": "mmaudio_synchformer_fp16.safetensors",
+    "clip": "apple_DFN5B-CLIP-ViT-H-14-384_fp16.safetensors"
+  },
+  "qwen3_tts": {
+    "voice_design_dir": "Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+    "voice_clone_dir": "Qwen3-TTS-12Hz-1.7B-Base",
+    "models_subdir": "qwen_tts"
+  }
+}

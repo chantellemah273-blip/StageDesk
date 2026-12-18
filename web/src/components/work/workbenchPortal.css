@@ -1,0 +1,71 @@
+.workbench-portal { position: relative; isolation: isolate; display: flex; flex: 1; align-items: center; min-height: 100%; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-sizing: border-box; overflow: hidden; background: #0b0b0d; color: #e5e9f2; }
+.workbench-portal::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 24% 24%, #4c538d21, transparent 51%),
+    radial-gradient(ellipse at 80% 74%, #325e741d, transparent 49%);
+}
+.portal-field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.portal-content { width: min(880px,100%); padding: 42px 28px 22px; margin: auto; text-align: center; box-sizing: border-box; pointer-events: none; }
+.portal-eyebrow { font: 9px/1.4 monospace; letter-spacing: 3px; color: #7f8ba3; }
+.portal-content h1 {
+  font-size: clamp(26px,3vw,38px); font-weight: 450; letter-spacing: 2px; margin: 0;
+  color: #dde9ff; filter: drop-shadow(0 2px 9px #06080ee6);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .portal-content h1 {
+    background: linear-gradient(180deg, #ffffff 0%, #dde9ff 62%, #a9bddb 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+.portal-content h1 span { font-size: .64em; font-weight: 300; color: #c0cadb; letter-spacing: 3px; }
+.portal-intro { color: #858d9f; font-size: 13px; letter-spacing: 2px; margin: 14px 0 20px; }
+.portal-telemetry {
+  position: relative; overflow: hidden; pointer-events: none;
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px;
+  color: #dce5f2; font: 10px/1.6 monospace; border: 1px solid #a9c6ff2b; border-radius: 20px;
+  padding: 7px 13px; background: linear-gradient(180deg, #232c3cd9, #111620e8);
+  box-shadow: inset 0 1px 0 #d5e8ff32, 0 4px 16px #05070b55;
+}
+.portal-telemetry::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 42%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #e5f2ff77, transparent);
+  animation: portal-telemetry-glint 11s ease-in-out infinite;
+}
+@keyframes portal-telemetry-glint {
+  0%, 18% { transform: translateX(-100%); opacity: 0; }
+  42% { opacity: .8; }
+  66%, 100% { transform: translateX(250%); opacity: 0; }
+}
+.portal-telemetry i { width: 5px; height: 5px; border-radius: 50%; background: #a3e6d6; box-shadow: 0 0 9px #a3e6d666; }.portal-telemetry i.is-offline { background: #8b8b98; box-shadow: none; }.portal-telemetry span { color: #aab9ce; }
+.portal-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 34px 0 24px; text-align: left; }
+.portal-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 9px; padding: 25px; border: 1px solid #c5d8ff22; border-radius: 20px; background: linear-gradient(140deg,#c9dcff0c,#171a2380 70%); backdrop-filter: blur(16px); color: #b3bdd1; text-align: left; cursor: pointer; transition: transform .25s,border-color .25s,box-shadow .25s; }
+.portal-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 30% 0,#aac9ff12,transparent 70%); opacity: 0; transition: opacity .25s; }.portal-card:hover::after { opacity: 1; }
+.portal-card:hover { transform: translateY(-5px); border-color: #c0d8ff66; box-shadow: 0 12px 35px #0004,0 0 30px #9fbfff0a; }.portal-card:focus-visible { outline: 2px solid #b0ceff; outline-offset: 4px; }
+.portal-card-number { font: 9px monospace; letter-spacing: 2px; color: #6f809b; }.portal-card svg { width: 43px; height: 43px; margin: 12px 0; stroke-width: 1.1; color: #a6bee8; }.portal-card--canvas svg { color: #a5a8e0; }
+.portal-card strong { display: flex; justify-content: space-between; font-size: 19px; color: #e1e7f4; font-weight: 450; }.portal-card strong b { font-weight: 300; color: #7689ac; }.portal-card>span:not(:first-child) { font-size: 12px; }
+.desktop-workbench__content:has(.workbench-portal) { max-width: none; width: 100%; }.mobile-studio:has(.workbench-portal) .composer-dock { display: none; }
+@media(max-width:620px) { .portal-content { padding: 28px 20px; }.portal-cards { grid-template-columns: 1fr; gap: 12px; margin-top: 26px; }.portal-card { padding: 20px; gap: 7px; }.portal-card svg { position: absolute; right: 21px; top: 18px; width: 32px; height: 32px; opacity: .5; }.portal-card strong { margin-top: 13px; }.portal-card strong b { visibility: hidden; }.portal-content h1 span { letter-spacing: 1px; } }
+@media(prefers-reduced-motion:reduce) {
+  .portal-card,.portal-card::after { transition: none; }.portal-card:hover { transform: none; }
+  .portal-telemetry::after { animation: none; opacity: .45; left: 29%; }
+}
+
+
+.mobile-studio:has(.workbench-portal) { max-width: none; margin: 0; background: #0b0b0d; }
+.mobile-studio > .workbench-portal { min-height: 0; overflow-y: auto; }
+.mobile-studio:has(.workbench-portal) .mobile-studio-header { position: relative; z-index: 20; border-bottom: 0; }
+.app-shell:has(.mobile-studio > .workbench-portal) { max-width: none; margin: 0; }
+
+/* Every empty pixel of the overlay belongs to the silk field. */
+.workbench-portal { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.portal-content { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.portal-content h1 { margin-top: 12px; }
+.portal-eyebrow { letter-spacing: 7px; font-size: 10px; color: #a6b4ca; }
+.portal-intro { margin: 0 0 12px; }
+.portal-status-stack { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.portal-telemetry { max-width: 100%; box-sizing: border-box; flex-shrink: 0; }
+.portal-cards { width: 100%; }
+.portal-card { pointer-events: auto; }
+@media(max-width:620px) { .portal-content h1 { font-size: 25px; letter-spacing: 1px; }}
+
+.mobile-studio > .workbench-portal:has(.portal-cards) { touch-action: pan-y; }

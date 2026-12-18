@@ -1,0 +1,77 @@
+{
+  "_comment": "StageDesk custom LoRA registry example. Copy this file to config/loras.local.json and replace the sample values with your own installed weight files, or run: npm run lora:install -- <file.safetensors> --base qwen21 --id <id> --name \"<name>\". The built-in registry is intentionally empty; only entries in your local config are offered in the UI.",
+  "version": 1,
+  "loras": [
+    {
+      "_comment": "Example: a Qwen Image 2.1 style LoRA. All fields below are illustrative placeholders.",
+      "id": "ink_wash_style_example",
+      "display_name": "Ink Wash Style (Example)",
+      "category": "风格",
+      "filename": "ink_wash_style_example.safetensors",
+      "comfy_name": "ink_wash_style_example.safetensors",
+      "base_model": "Qwen Image 2.1",
+      "compatible_models": ["qwen21_stock_t2i", "qwen21_stock_edit"],
+      "compatibility_status": {
+        "qwen21_stock_t2i": "LOAD PASS / EFFECT NOT VERIFIED",
+        "qwen21_stock_edit": "LOAD PASS / EFFECT NOT VERIFIED"
+      },
+      "creator": "local",
+      "source": "local",
+      "download_source": "local",
+      "source_type": "LOCAL / INSTALLED",
+      "version": "1.0",
+      "version_id": 1,
+      "released_at": "2026-01-01T00:00:00.000Z",
+      "bytes": 12345678,
+      "sha256": "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+      "license": {
+        "name": "UNKNOWN",
+        "allow_no_credit": true,
+        "allow_commercial_use": ["UNKNOWN"],
+        "allow_derivatives": true,
+        "allow_different_license": true
+      },
+      "default_strength": 0.8,
+      "min_strength": 0.4,
+      "max_strength": 1.2,
+      "strength_step": 0.05,
+      "strength_source": "Example values; tune for your own LoRA.",
+      "trigger": "ink wash, monochrome"
+    },
+    {
+      "_comment": "Example: a Krea 2 Turbo LoRA stored in a krea2 subfolder under ComfyUI/models/loras.",
+      "id": "cinematic_lighting_example",
+      "display_name": "Cinematic Lighting (Example)",
+      "category": "光影",
+      "filename": "cinematic_lighting_example.safetensors",
+      "comfy_name": "krea2/cinematic_lighting_example.safetensors",
+      "base_model": "Krea 2",
+      "compatible_models": ["krea2_turbo"],
+      "compatibility_status": {
+        "krea2_turbo": "LOAD PASS / EFFECT NOT VERIFIED"
+      },
+      "creator": "local",
+      "source": "local",
+      "download_source": "local",
+      "source_type": "LOCAL / INSTALLED",
+      "version": "1.0",
+      "version_id": 1,
+      "released_at": "2026-01-01T00:00:00.000Z",
+      "bytes": 9876543,
+      "sha256": "FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210FEDCBA9876543210",
+      "license": {
+        "name": "UNKNOWN",
+        "allow_no_credit": true,
+        "allow_commercial_use": ["UNKNOWN"],
+        "allow_derivatives": true,
+        "allow_different_license": true
+      },
+      "default_strength": 0.7,
+      "min_strength": 0.4,
+      "max_strength": 1.0,
+      "strength_step": 0.05,
+      "strength_source": "Example values; tune for your own LoRA.",
+      "trigger": "cinematic lighting, rim light"
+    }
+  ]
+}

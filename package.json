@@ -1,0 +1,28 @@
+{
+  "name": "stagedesk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "StageDesk — local AI director and infinite canvas creation workbench",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node server/server.mjs",
+    "build": "npm --prefix web run build",
+    "typecheck": "npm --prefix web run typecheck",
+    "test:server": "node --test server/test-architecture-cleanup.mjs server/test-asset-library.mjs server/test-canvas-agent.mjs server/test-canvas-store.mjs server/test-core-safety.mjs server/test-creation-conversations.mjs server/test-feature-truth.mjs server/test-lora-helper.mjs server/test-stage2.mjs server/test-stage3d.mjs server/test-video-chain.mjs scripts/test-remote-workbench-proxy.mjs",
+    "test:web": "npm --prefix web test",
+    "test": "npm run test:server && npm run test:web",
+    "verify": "npm run typecheck && npm test && npm run build",
+    "lora:list": "node server/tools/lora-helper.mjs list",
+    "lora:verify": "node server/tools/lora-helper.mjs verify",
+    "lora:inspect": "node server/tools/lora-helper.mjs inspect",
+    "lora:install": "node server/tools/lora-helper.mjs install"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

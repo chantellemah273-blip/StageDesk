@@ -1,0 +1,59 @@
+/* ==========================================================================
+   StageDesk / YaoLing brand webfonts.
+
+   All faces are open source (SIL Open Font License 1.1), generated locally by
+   scripts/build-fonts.py and subset to the characters this UI actually
+   renders. Checked-in files live in public/fonts/.
+
+     YaoLing UI       Noto Sans SC    @fontsource/noto-sans-sc 5.3.0
+                      + Noto Sans SC latin
+     YaoLing Brand    钟齐志莽行书     @fontsource/zhi-mang-xing 5.3.0
+                      (Zhi Mang Xing) — StageDesk wordmark only
+     YaoLing Display  ZCOOL XiaoWei   @fontsource/zcool-xiaowei 5.3.0
+                      — page / hero titles
+
+   `font-display: swap` keeps first paint on the system fallback instead of a
+   blank frame, and the local stack stays behind the family so a missing glyph
+   degrades to a real face rather than a box.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'YaoLing UI';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/yaoling-ui-400.woff2?v=2') format('woff2');
+}
+
+@font-face {
+  font-family: 'YaoLing UI';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/yaoling-ui-500.woff2?v=2') format('woff2');
+}
+
+@font-face {
+  font-family: 'YaoLing UI';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/yaoling-ui-600.woff2?v=2') format('woff2');
+}
+
+/* Wordmark face. Subset to StageDesk only, so it costs 1.4 KB. */
+@font-face {
+  font-family: 'YaoLing Brand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/yaoling-brand.woff2?v=2') format('woff2');
+}
+
+@font-face {
+  font-family: 'YaoLing Display';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/yaoling-display-700.woff2?v=2') format('woff2');
+}

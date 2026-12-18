@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible problem in StageDesk
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data. Omit credentials, cookies, prompts with private content, full logs, local paths and domains. For security concerns see SECURITY.md.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a clean data directory. Include expected and actual behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Desktop workbench
+        - Infinite canvas
+        - 3D blocking stage
+        - Timeline or media export
+        - AI director
+        - Custom LoRA tooling
+        - Phone or tablet
+        - Remote access
+        - ComfyUI or model readiness
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node.js, browser, commit, ComfyUI version and model route if relevant. Never include API keys or personal paths.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Redacted error or screenshot
+      description: Include only relevant lines. Hide paths, addresses, keys, cookies and private media.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I reproduced this without the opt-in mock backend, or I note that this is mock-only.
+        - label: I checked for an existing issue and reviewed SECURITY.md before posting secrets.

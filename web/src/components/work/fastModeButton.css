@@ -1,0 +1,24 @@
+button.video-fast-button[data-testid] {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid #a9bac42b;
+  border-radius: 10px;
+  background: #b3c4e00d;
+  color: #a5afbf;
+}
+
+.video-fast-button svg { width: 15px; height: 15px; }
+button.video-fast-button[data-testid][aria-pressed='true'],
+button.video-fast-button[data-testid][aria-pressed='true']:hover:not(:disabled) {
+  color: #ffe4a7;
+  border-color: #eebc635c;
+  background: #d99a2b25;
+  box-shadow: inset 0 0 9px #ffbf5020;
+}
+.video-fast-button[aria-pressed='true'] svg { filter: drop-shadow(0 0 4px #ffc75d83); }
+button.video-fast-button:focus-visible { outline: 2px solid #9bc8ff; outline-offset: 2px; }
